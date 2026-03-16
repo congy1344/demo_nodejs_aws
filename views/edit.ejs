@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sửa môn học</title>
+</head>
+<body>
+  <h1>Sửa môn học</h1>
+
+  <form action="/subjects/update/<%= subject.id %>" method="POST" enctype="multipart/form-data">
+    <input type="text" name="name"     value="<%= subject.name     %>" required /><br />
+    <input type="text" name="type"     value="<%= subject.type     %>" required /><br />
+    <input type="text" name="semester" value="<%= subject.semester %>" required /><br />
+    <input type="text" name="faculty"  value="<%= subject.faculty  %>" required /><br />
+    <% if (subject.image) { %><img src="<%= subject.image %>" width="80" /><br /><% } %>
+    <input type="file" name="image" /><br />
+    <button type="submit">Lưu</button>
+    <a href="/subjects">Huỷ</a>
+  </form>
+
+  <hr />
+
+  <form action="/subjects/delete/<%= subject.id %>" method="POST"
+        onsubmit="return confirm('Xoá môn học này?')">
+    <button type="submit">Xoá môn học</button>
+  </form>
+</body>
+</html>
